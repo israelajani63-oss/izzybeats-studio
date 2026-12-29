@@ -3,15 +3,17 @@ let chunks = [];
 let microphone;
 
 async function startRecording() {
+  const status = document.getElementById("recordStatus");
+  const enhance = document.getElementById("enhanceStatus");
+
   try {
+    if (recorder && recorder.state === "recording") return;
+
     microphone = await navigator.mediaDevices
       .getUserMedia({ audio: true });
 
     chunks = [];
     recorder = new MediaRecorder(microphone);
-
-    document.getElementById("enhanceStatus")
-      .textContent = "Recording in progress...";
 
     recorder.ondataavailable = event => {
       if (event.data.size > 0) {
@@ -25,26 +27,22 @@ async function startRecording() {
       });
 
       const player = document.getElementById("voicePlayer");
+
       player.src = URL.createObjectURL(voice);
       player.hidden = false;
 
       microphone.getTracks().forEach(track => track.stop());
 
-      document.getElementById("recordStatus")
-        .textContent = "Recording ready!";
-
-      document.getElementById("enhanceStatus")
-        .textContent = "Voice ready! Click Enhance Voice.";
+      status.textContent = "Recording ready!";
+      enhance.textContent = "Voice ready! Click Enhance Voice.";
     };
 
     recorder.start();
-
-    document.getElementById("recordStatus")
-      .textContent = "Recording your voice...";
+    status.textContent = "Recording...";
+    enhance.textContent = "Recording in progress...";
 
   } catch (error) {
-    document.getElementById("recordStatus")
-      .textContent = "Microphone access failed.";
+    status.textContent = "Error: " + error.message;
   }
 }
 
