@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IZZYBEATS STUDIO</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #101018;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 22px;
+      background: #1c1c2b;
+      border-bottom: 1px solid #353548;
+    }
+    h1 { color: #a78bfa; margin: 0; }
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 24px;
+    }
+    .panel {
+      background: #1c1c2b;
+      padding: 22px;
+      border: 1px solid #353548;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    p { color: #b8b8ce; line-height: 1.5; }
+    textarea {
+      width: 100%;
+      padding: 14px;
+      background: #101018;
+      color: white;
+      border: 1px solid #45455a;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #7c3aed;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .status { color: #a78bfa; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>IZZYBEATS STUDIO</h1>
+    <p>Your voice. Your beats. Your music.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>AI Song Production</h2>
+      <p>Describe the song you want to create.</p>
+      <textarea rows="4"
+        placeholder="Genre, mood, instruments and vocal style...">
+      </textarea>
+      <p>Upload your vocal recording:</p>
+      <input type="file" accept="audio/*">
+      <p><button disabled>Generate Full Song</button></p>
+      <p class="status">Production engine not connected yet.</p>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Beat Maker</h2>
+        <p>Drums, bass and instrumental production.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Vocal Studio</h2>
+        <p>Recording, vocal effects and harmonies.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Mixing & Mastering</h2>
+        <p>Balance and polish your finished song.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Export Studio</h2>
+        <p>Export your finished music.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
