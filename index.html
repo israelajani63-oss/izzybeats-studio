@@ -103,5 +103,14 @@
       </section>
     </div>
   </main>
+<section class="panel">
+  <h2>Record Your Voice</h2>
+  <button onclick="startRecording()">Start recording</button>
+  <button onclick="stopRecording()">Stop recording</button>
+  <p id="recordStatus">Ready to record.</p>
+  <audio id="voicePlayer" controls hidden></audio>
+</section>
+
+<script src="recorder.js"></script>
 </body>
 </html>
