@@ -1,29 +1,34 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IZZYBEATS STUDIO</title>
+
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       background: #101018;
-      color: #ffffff;
+      color: white;
       font-family: Arial, sans-serif;
     }
+
     header {
       padding: 22px;
       background: #1c1c2b;
       border-bottom: 1px solid #353548;
     }
+
     h1 { color: #a78bfa; margin: 0; }
+
     main {
       max-width: 1100px;
       margin: auto;
       padding: 24px;
     }
+
     .panel {
       background: #1c1c2b;
       padding: 22px;
@@ -31,12 +36,18 @@
       border-radius: 16px;
       margin-bottom: 18px;
     }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
     }
-    p { color: #b8b8ce; line-height: 1.5; }
+
+    p {
+      color: #b8b8ce;
+      line-height: 1.5;
+    }
+
     textarea {
       width: 100%;
       padding: 14px;
@@ -46,6 +57,7 @@
       border-radius: 10px;
       font-size: 16px;
     }
+
     button {
       padding: 12px 20px;
       border: none;
@@ -54,34 +66,49 @@
       color: white;
       font-size: 16px;
       cursor: pointer;
+      margin: 4px 0;
     }
+
     button:disabled {
       opacity: 0.5;
       cursor: not-allowed;
     }
+
     .status { color: #a78bfa; }
+
+    audio {
+      width: 100%;
+      margin-top: 12px;
+    }
   </style>
 </head>
+
 <body>
+
   <header>
     <h1>IZZYBEATS STUDIO</h1>
     <p>Your voice. Your beats. Your music.</p>
   </header>
 
   <main>
+
     <section class="panel">
       <h2>AI Song Production</h2>
       <p>Describe the song you want to create.</p>
+
       <textarea rows="4"
         placeholder="Genre, mood, instruments and vocal style...">
       </textarea>
+
       <p>Upload your vocal recording:</p>
       <input type="file" accept="audio/*">
+
       <p><button disabled>Generate Full Song</button></p>
       <p class="status">Production engine not connected yet.</p>
     </section>
 
     <div class="grid">
+
       <section class="panel">
         <h2>Beat Maker</h2>
         <p>Drums, bass and instrumental production.</p>
@@ -101,35 +128,44 @@
         <h2>Export Studio</h2>
         <p>Export your finished music.</p>
       </section>
+
     </div>
+
+    <section class="panel">
+      <h2>Record Your Voice</h2>
+
+      <button onclick="startRecording()">
+        Start recording
+      </button>
+
+      <button onclick="stopRecording()">
+        Stop recording
+      </button>
+
+      <p id="recordStatus" class="status">
+        Ready to record.
+      </p>
+
+      <audio id="voicePlayer" controls hidden></audio>
+    </section>
+
+    <section class="panel">
+      <h2>Vocal Enhancement</h2>
+      <p>Enhance your recorded voice.</p>
+
+      <button id="enhanceBtn">Enhance Voice</button>
+
+      <p id="enhanceStatus" class="status">
+        Waiting for recording.
+      </p>
+
+      <audio id="enhancedPlayer" controls hidden></audio>
+    </section>
+
   </main>
-<section class="panel">
-  <h2>Record Your Voice</h2>
-  <button onclick="startRecording()">Start recording</button>
-  <button onclick="stopRecording()">Stop recording</button>
-  <p id="recordStatus">Ready to record.</p>
-  <audio id="voicePlayer" controls hidden></audio>
-</section>
 
-
-<script src="recorder.js"></script>
-<script src="vocal-engine.js"></script>
-
-<section class="panel">
-  <h2>Vocal Enhancement</h2>
-  <p>Enhance your recorded voice.</p>
-
-  <button id="enhanceBtn">Enhance Voice</button>
-
-  <p id="enhanceStatus">Waiting for recording.</p>
-
-  <audio id="enhancedPlayer" controls hidden></audio>
-</section>
-
-  </main>
-  
   <script src="recorder.js"></script>
-<script src="vocal-engine.js"></script>
-  
+  <script src="vocal-engine.js"></script>
+
 </body>
 </html>
