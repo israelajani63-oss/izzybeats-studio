@@ -1,0 +1,47 @@
+
+async function enhanceVocal(audioBlob) {
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  const context = new AudioContextClass();
+
+  try {
+    const audio = await context.decodeAudioData(
+      await audioBlob.arrayBuffer()
+    );
+
+    const offline = new OfflineAudioContext(
+      audio.numberOfChannels,
+      audio.length,
+      audio.sampleRate
+    );
+
+    const source = offline.createBufferSource();
+    source.buffer = audio;
+
+    const filter = offline.createBiquadFilter();
+    filter.type = "highpass";
+    filter.frequency.value = 80;
+
+    const brightness = offline.createBiquadFilter();
+    brightness.type = "highshelf";
+    brightness.frequency.value = 3500;
+    brightness.gain.value = 2;
+
+    const compressor = offline.createDynamicsCompressor();
+    compressor.threshold.value = -20;
+    compressor.ratio.value = 3;
+    compressor.attack.value = 0.01;
+    compressor.release.value = 0.2;
+
+    source.connect(filter);
+    filter.connect(brightness);
+    brightness.connect(compressor);
+    compressor.connect(offline.destination);
+
+    source.start();
+    return await offline.startRendering();
+  } finally {
+    await context.close();
+  }
+}
