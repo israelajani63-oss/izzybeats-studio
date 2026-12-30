@@ -1,4 +1,4 @@
-
+alert("Vocal Engine Loaded!");
 async function enhanceVocal(audioBlob) {
   const AudioContextClass =
     window.AudioContext || window.webkitAudioContext;
